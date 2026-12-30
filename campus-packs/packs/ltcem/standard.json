@@ -151,17 +151,17 @@
           "Referer": "eamsBase + '/home.action'"
         }
       },
-      "check": "httpStatus == 200 && !hasCasFields(body) && regexFirst(body, 'semesterCalendar\\([^)]*value\\s*:\\s*[\"\\']?(\\d+)', 1) != '' && regexFirst(body, 'addInput\\(form,\\s*[\"\\']?ids[\"\\']?,\\s*[\"\\']?(\\d+)', 1) != ''",
+      "check": "httpStatus == 200 && !hasCasFields(body) && regexFirst(body, 'semesterCalendar[(][^)]*value\\s*:\\s*[\"\\']?(\\d+)', 1) != '' && regexFirst(body, 'addInput[(]form,\\s*[\"\\']?ids[\"\\']?,\\s*[\"\\']?(\\d+)', 1) != ''",
       "message": "'教务课表页缺少学期或学号标识，请确认已开通教务权限并在校园网内访问'",
       "error": "教务系统课表页面加载失败。请确认已开通教务权限，并在校园网（或校内网络）内访问；公网访问教务端会返回 503。",
       "outputs": [
         [
           "semesterId",
-          "regexFirst(body, 'semesterCalendar\\([^)]*value\\s*:\\s*[\"\\']?(\\d+)', 1)"
+          "regexFirst(body, 'semesterCalendar[(][^)]*value\\s*:\\s*[\"\\']?(\\d+)', 1)"
         ],
         [
           "studentId",
-          "regexFirst(body, 'addInput\\(form,\\s*[\"\\']?ids[\"\\']?,\\s*[\"\\']?(\\d+)', 1)"
+          "regexFirst(body, 'addInput[(]form,\\s*[\"\\']?ids[\"\\']?,\\s*[\"\\']?(\\d+)', 1)"
         ]
       ]
     }
