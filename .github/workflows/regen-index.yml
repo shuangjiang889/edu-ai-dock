@@ -1,5 +1,8 @@
 name: regen
 on:
+  push:
+    branches:
+      - campus/ltcem-1.0.1
   workflow_dispatch:
 jobs:
   r:
